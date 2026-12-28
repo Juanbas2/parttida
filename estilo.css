@@ -1,0 +1,94 @@
+@font-face{font-family:"Overused Grotesk";src:url(fonts/og-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Overused Grotesk";src:url(fonts/og-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Overused Grotesk";src:url(fonts/og-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Overused Grotesk";src:url(fonts/og-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@view-transition{navigation:auto}
+:root{--papel:#f1f2f2;--carbon:#323031;--gris:#6a6869;--m:clamp(1rem,2vw,2rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--carbon);font:400 1rem/1.45 "Overused Grotesk",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none;padding:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:var(--m);top:var(--m);background:var(--papel);padding:.5rem;z-index:9}
+
+.cab{display:flex;justify-content:space-between;gap:1rem;padding:var(--m)}
+.cab>a{font-weight:600}
+.cab nav{display:flex;gap:1.5rem}
+.cab a:hover,.contacto a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+
+.titular{font-weight:500;font-size:clamp(3rem,9.2vw,11rem);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
+
+/* Portada */
+.portada{min-height:calc(100svh - 4.5rem);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:2.5rem var(--m);padding:0 var(--m) var(--m)}
+.visor{position:relative;aspect-ratio:3200/1897;overflow:hidden;background:var(--carbon);align-self:start}
+.visor img{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transition:clip-path 0s .5s}
+.visor img.activa{clip-path:inset(0);z-index:1;transition:clip-path .5s cubic-bezier(.2,.7,.1,1)}
+.indice{border-top:1px solid}
+.indice a{display:grid;grid-template-columns:2em 1fr;border-bottom:1px solid;font-weight:300;font-size:clamp(1.5rem,min(2.6vw,4.6svh),2.9rem);line-height:1.1;padding:.3em 0;letter-spacing:-.02em;transition:padding-left .3s}
+.indice span:first-child{font-variant-numeric:tabular-nums}
+.pie-portada{grid-column:1/-1;align-self:end;display:flex;justify-content:space-between;align-items:end;gap:2rem}
+.pie-portada p{padding-bottom:.6em;white-space:nowrap}
+@media(hover:hover){.indice a:hover,.indice a:focus-visible{padding-left:.5em}}
+
+/* Selección */
+.seleccion{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,4rem) var(--m);padding:clamp(3rem,7vw,7rem) var(--m)}
+.seleccion .ancha{grid-column:1/-1}
+.ficha .marco{overflow:hidden}
+.ficha img{transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+@media(hover:hover){.ficha:hover img{transform:scale(1.025)}}
+.ficha h2{font-weight:500;font-size:1.25rem;letter-spacing:-.01em;margin-top:.8rem}
+.ficha p{color:var(--gris)}
+
+/* Proyecto */
+.intro{min-height:calc(100svh - 4.5rem);display:flex;flex-direction:column;justify-content:space-between;gap:4rem;padding:0 var(--m) var(--m)}
+.datos{display:grid;grid-template-columns:1fr 2fr 2fr 6fr;gap:var(--m)}
+.datos b{font-weight:600;display:block}.datos div p+p{margin-top:.9rem}
+.datos,.nota{font-size:.95rem}
+.texto{font-size:clamp(1.05rem,1.3vw,1.3rem);max-width:44em}
+.texto p+p{margin-top:1.1em}
+.fila{display:grid;grid-template-columns:repeat(var(--c,1),1fr);background:var(--f,none)}
+.fila img{height:100%;object-fit:cover}
+.fila.r3664{grid-template-columns:1152fr 2044fr}
+.fila.r5842{grid-template-columns:1845fr 1340fr}
+.fila.vulcani{grid-template-columns:1054fr 1084fr 1053fr;grid-template-rows:1fr 1fr}
+.vulcani img:nth-child(1),.vulcani img:nth-child(4){grid-row:1/3}
+.vulcani img:nth-child(1){grid-column:1}.vulcani img:nth-child(4){grid-column:3}
+.vulcani img:nth-child(2),.vulcani img:nth-child(3){grid-column:2}
+.fila.hueco{gap:8px;padding:8px 0}
+.nota{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);padding:clamp(2.5rem,6vw,6rem) var(--m);font-size:clamp(1.05rem,1.3vw,1.3rem)}
+.nota p{max-width:32em}
+.lima{background:#e8ff00;display:grid;grid-template-columns:1fr 1fr;gap:var(--m);align-items:end;padding:var(--m);font-size:clamp(1rem,1.15vw,1.2rem)}
+.siguiente{display:block;padding:clamp(3rem,7vw,7rem) var(--m)}
+.siguiente span{display:block;margin-bottom:1rem}
+.siguiente .titular{transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+@media(hover:hover){.siguiente:hover .titular{transform:translateX(.12em)}}
+
+/* Contacto */
+.contacto{border-top:1px solid;margin:0 var(--m);padding:var(--m) 0;display:grid;grid-template-columns:1fr 1fr;gap:3rem var(--m)}
+.contacto .vias{display:grid;gap:1.5rem;align-content:start;justify-items:start}
+.vias a{font-weight:300;font-size:clamp(1.3rem,2.6vw,2.6rem);letter-spacing:-.02em;line-height:1.2;display:block}
+.ayuda{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--m);align-items:end;font-size:.875rem;color:var(--gris);padding-top:clamp(3rem,8vw,8rem)}
+.ayuda p{max-width:38em}.ayuda p+p{margin-top:.8em;color:var(--carbon);font-weight:600}
+.ayuda img{max-width:27rem;justify-self:end}
+
+@media(max-width:760px){
+ .portada{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .visor{display:none}
+ .indice a{font-size:1.65rem}
+ .pie-portada{flex-direction:column;align-items:start;gap:1rem}
+ .titular{font-size:clamp(2.9rem,15.5vw,6rem)}
+ .seleccion{grid-template-columns:1fr}
+ .datos{grid-template-columns:1fr 1fr;gap:1.5rem var(--m)}
+ .datos .num{grid-column:1/-1}.datos .texto{grid-column:1/-1}
+ .intro{gap:3rem}
+ .fila.c2,.fila.r3664,.fila.r5842{grid-template-columns:1fr}
+ .fila.c4{grid-template-columns:1fr 1fr}
+ .fila.vulcani{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}
+ .vulcani img:nth-child(1){grid-area:1/1/3/2}.vulcani img:nth-child(2){grid-area:1/2}.vulcani img:nth-child(3){grid-area:2/2}.vulcani img:nth-child(4){grid-area:3/1/4/3;aspect-ratio:1.2}
+ .nota,.contacto,.ayuda{grid-template-columns:1fr}
+ .lima{min-height:22rem}
+ .ayuda img{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}@view-transition{navigation:none}}
