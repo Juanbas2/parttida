@@ -131,7 +131,8 @@ article .intro{padding-top:var(--m)}
 @media(max-width:760px){
  .solo-movil{display:grid!important}
  .cubierta img{height:auto;max-height:78svh}
- .cab nav{gap:.9rem}.cab{font-size:.93rem}
+ .cab nav{gap:.75rem}.cab{font-size:.88rem;gap:.75rem}
+ @media(min-width:350px){.cab a{white-space:nowrap}}
  .mesa{--cab:3.5rem}.mesa-titulo{bottom:5.4rem}
  .mesa-pie p{font-size:.85rem;max-width:12rem}
  .pie-portada .rotulo{width:100%;flex:none}
